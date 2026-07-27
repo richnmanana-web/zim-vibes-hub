@@ -9,14 +9,28 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TrendingRouteImport } from './routes/trending'
 import { Route as SportsRouteImport } from './routes/sports'
+import { Route as NightlifeRouteImport } from './routes/nightlife'
 import { Route as MusicRouteImport } from './routes/music'
+import { Route as FoodLifestyleRouteImport } from './routes/food-lifestyle'
 import { Route as EventsRouteImport } from './routes/events'
+import { Route as EntertainmentRouteImport } from './routes/entertainment'
 import { Route as IndexRouteImport } from './routes/index'
 
+const TrendingRoute = TrendingRouteImport.update({
+  id: '/trending',
+  path: '/trending',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SportsRoute = SportsRouteImport.update({
   id: '/sports',
   path: '/sports',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NightlifeRoute = NightlifeRouteImport.update({
+  id: '/nightlife',
+  path: '/nightlife',
   getParentRoute: () => rootRouteImport,
 } as any)
 const MusicRoute = MusicRouteImport.update({
@@ -24,9 +38,19 @@ const MusicRoute = MusicRouteImport.update({
   path: '/music',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FoodLifestyleRoute = FoodLifestyleRouteImport.update({
+  id: '/food-lifestyle',
+  path: '/food-lifestyle',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const EventsRoute = EventsRouteImport.update({
   id: '/events',
   path: '/events',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EntertainmentRoute = EntertainmentRouteImport.update({
+  id: '/entertainment',
+  path: '/entertainment',
   getParentRoute: () => rootRouteImport,
 } as any)
 const IndexRoute = IndexRouteImport.update({
@@ -37,45 +61,100 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/entertainment': typeof EntertainmentRoute
   '/events': typeof EventsRoute
+  '/food-lifestyle': typeof FoodLifestyleRoute
   '/music': typeof MusicRoute
+  '/nightlife': typeof NightlifeRoute
   '/sports': typeof SportsRoute
+  '/trending': typeof TrendingRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/entertainment': typeof EntertainmentRoute
   '/events': typeof EventsRoute
+  '/food-lifestyle': typeof FoodLifestyleRoute
   '/music': typeof MusicRoute
+  '/nightlife': typeof NightlifeRoute
   '/sports': typeof SportsRoute
+  '/trending': typeof TrendingRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/entertainment': typeof EntertainmentRoute
   '/events': typeof EventsRoute
+  '/food-lifestyle': typeof FoodLifestyleRoute
   '/music': typeof MusicRoute
+  '/nightlife': typeof NightlifeRoute
   '/sports': typeof SportsRoute
+  '/trending': typeof TrendingRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/events' | '/music' | '/sports'
+  fullPaths:
+    | '/'
+    | '/entertainment'
+    | '/events'
+    | '/food-lifestyle'
+    | '/music'
+    | '/nightlife'
+    | '/sports'
+    | '/trending'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/events' | '/music' | '/sports'
-  id: '__root__' | '/' | '/events' | '/music' | '/sports'
+  to:
+    | '/'
+    | '/entertainment'
+    | '/events'
+    | '/food-lifestyle'
+    | '/music'
+    | '/nightlife'
+    | '/sports'
+    | '/trending'
+  id:
+    | '__root__'
+    | '/'
+    | '/entertainment'
+    | '/events'
+    | '/food-lifestyle'
+    | '/music'
+    | '/nightlife'
+    | '/sports'
+    | '/trending'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  EntertainmentRoute: typeof EntertainmentRoute
   EventsRoute: typeof EventsRoute
+  FoodLifestyleRoute: typeof FoodLifestyleRoute
   MusicRoute: typeof MusicRoute
+  NightlifeRoute: typeof NightlifeRoute
   SportsRoute: typeof SportsRoute
+  TrendingRoute: typeof TrendingRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/trending': {
+      id: '/trending'
+      path: '/trending'
+      fullPath: '/trending'
+      preLoaderRoute: typeof TrendingRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sports': {
       id: '/sports'
       path: '/sports'
       fullPath: '/sports'
       preLoaderRoute: typeof SportsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nightlife': {
+      id: '/nightlife'
+      path: '/nightlife'
+      fullPath: '/nightlife'
+      preLoaderRoute: typeof NightlifeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/music': {
@@ -85,11 +164,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MusicRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/food-lifestyle': {
+      id: '/food-lifestyle'
+      path: '/food-lifestyle'
+      fullPath: '/food-lifestyle'
+      preLoaderRoute: typeof FoodLifestyleRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/events': {
       id: '/events'
       path: '/events'
       fullPath: '/events'
       preLoaderRoute: typeof EventsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/entertainment': {
+      id: '/entertainment'
+      path: '/entertainment'
+      fullPath: '/entertainment'
+      preLoaderRoute: typeof EntertainmentRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/': {
@@ -104,9 +197,13 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  EntertainmentRoute: EntertainmentRoute,
   EventsRoute: EventsRoute,
+  FoodLifestyleRoute: FoodLifestyleRoute,
   MusicRoute: MusicRoute,
+  NightlifeRoute: NightlifeRoute,
   SportsRoute: SportsRoute,
+  TrendingRoute: TrendingRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
