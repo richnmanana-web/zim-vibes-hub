@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, Flame, Play, TrendingUp } from "lucide-react";
-import heroImage from "@/assets/hero.jpg";
+import { BadgeCheck, Bell, Heart, MessageCircle, MoreHorizontal, Play, Plus, Search, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EventCard } from "@/components/EventCard";
 import { Section, SectionHeader } from "@/components/Section";
@@ -20,6 +19,8 @@ export const Route = createFileRoute("/")({
         property: "og:description",
         content: "Events, music, sports and nightlife from Harare to Victoria Falls.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: Home,
@@ -28,56 +29,101 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
-      <section className="relative isolate overflow-hidden">
-        <img
-          src={heroImage}
-          alt="Concert crowd, Harare skyline, Victoria Falls and a floodlit stadium at night"
-          width={1920}
-          height={1088}
-          className="slow-zoom absolute inset-0 size-full object-cover"
-        />
-        <div className="bg-veil absolute inset-0" />
-        <div className="absolute inset-0 bg-background/50" />
-
-        <div className="rise-in relative mx-auto max-w-7xl px-4 py-28 sm:px-6 sm:py-40">
-          <span className="glass inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-xs font-medium">
-            <Flame className="size-3.5 text-primary" />
-            Zimbabwe's home of live culture
-          </span>
-          <h1 className="mt-6 max-w-4xl text-4xl leading-[1.05] font-extrabold sm:text-6xl lg:text-7xl">
-            Discover What's <span className="text-gradient">Happening</span> Across Zimbabwe
-          </h1>
-          <p className="mt-6 max-w-2xl text-base text-muted-foreground sm:text-lg">
-            Concerts, festivals, football, nightlife, cultural events, trending music, and
-            entertainment—all in one place.
-          </p>
-          <div className="mt-9 flex flex-wrap gap-3">
-            <Button asChild size="lg" className="rounded-full shadow-glow">
-              <Link to="/events">
-                Explore Events <ArrowRight className="size-4" />
+      <section className="bg-sky relative overflow-hidden">
+        <div className="rise-in mx-auto max-w-3xl px-4 pt-8 pb-6 sm:px-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <span className="grid size-11 place-items-center rounded-full bg-card text-lg font-bold shadow-card">Z</span>
+              <h1 className="text-xl font-semibold">Home</h1>
+            </div>
+            <div className="flex gap-2">
+              <Link to="/trending" className="flex h-11 items-center gap-1.5 rounded-full bg-card px-4 text-sm font-semibold shadow-card">
+                <Bell className="size-4" /> 3
               </Link>
-            </Button>
-            <Button asChild size="lg" variant="secondary" className="rounded-full">
-              <Link to="/trending">
-                <TrendingUp className="size-4" /> Trending Now
+              <Link to="/events" aria-label="Search" className="grid size-11 place-items-center rounded-full bg-card shadow-card">
+                <Search className="size-4" />
               </Link>
-            </Button>
+            </div>
           </div>
+          <p className="mt-6 max-w-xl text-3xl leading-tight font-bold sm:text-4xl">
+            Discover What's Happening Across Zimbabwe
+          </p>
 
-          <div className="mt-14 grid max-w-2xl grid-cols-3 gap-4">
-            {[
-              ["12+", "Cities covered"],
-              ["1.4K", "Events listed"],
-              ["80K", "Monthly discoveries"],
-            ].map(([n, l]) => (
-              <div key={l} className="glass rounded-2xl px-4 py-4">
-                <p className="text-2xl font-bold text-primary sm:text-3xl">{n}</p>
-                <p className="text-xs text-muted-foreground sm:text-sm">{l}</p>
-              </div>
+          <div className="no-scrollbar -mx-4 mt-6 flex gap-3 overflow-x-auto px-4 pb-2">
+            <Link to="/auth" className="flex w-24 shrink-0 flex-col items-center justify-center gap-2 rounded-3xl bg-card p-3 text-xs text-muted-foreground shadow-card">
+              <span className="relative grid size-14 place-items-center rounded-full bg-secondary text-lg font-bold text-foreground">
+                Z
+                <span className="absolute -bottom-1 grid size-5 place-items-center rounded-full bg-primary text-primary-foreground">
+                  <Plus className="size-3" />
+                </span>
+              </span>
+              Your story
+            </Link>
+            {trending.map((t, i) => (
+              <Link key={t.title} to="/trending" className="relative h-36 w-24 shrink-0 overflow-hidden rounded-3xl shadow-card">
+                <img src={t.image} alt={t.title} className="size-full object-cover" />
+                <span className="absolute top-2 left-2 grid size-8 place-items-center rounded-full border-2 border-card bg-primary text-xs font-bold text-primary-foreground">
+                  {artists[i % artists.length]?.name.charAt(0)}
+                </span>
+              </Link>
             ))}
           </div>
         </div>
       </section>
+
+      <div className="mx-auto max-w-3xl space-y-5 px-4 py-6 sm:px-6">
+        {events.slice(0, 4).map((e, i) => {
+          const others = events.filter((x) => x.id !== e.id).slice(i, i + 2);
+          return (
+            <article key={e.id} className="rounded-[2rem] bg-card p-4 shadow-card sm:p-5">
+              <div className="flex items-center gap-3">
+                <span className="grid size-11 place-items-center rounded-full bg-accent font-bold text-primary">
+                  {e.organizer.charAt(0)}
+                </span>
+                <div className="flex-1">
+                  <p className="flex items-center gap-1 text-sm font-semibold">
+                    {e.organizer} <BadgeCheck className="size-4 fill-primary text-primary-foreground" />
+                  </p>
+                  <p className="text-xs text-muted-foreground">
+                    Posted <span className="font-medium text-primary">{e.name}</span> · {e.city}
+                  </p>
+                </div>
+                <button aria-label="More" className="grid size-9 place-items-center rounded-full bg-secondary">
+                  <MoreHorizontal className="size-4" />
+                </button>
+              </div>
+
+              <div className="relative mx-auto mt-5 h-72 max-w-md sm:h-80">
+                {others[0] && (
+                  <img src={others[0].image} alt="" className="absolute top-4 left-0 h-56 w-44 -rotate-6 rounded-3xl border-4 border-card object-cover shadow-card sm:h-64 sm:w-52" />
+                )}
+                {others[1] && (
+                  <img src={others[1].image} alt="" className="absolute top-4 right-0 h-56 w-44 rotate-6 rounded-3xl border-4 border-card object-cover shadow-card sm:h-64 sm:w-52" />
+                )}
+                <img src={e.image} alt={e.name} className="absolute top-0 left-1/2 h-64 w-48 -translate-x-1/2 rounded-3xl border-4 border-card object-cover shadow-card sm:h-72 sm:w-56" />
+              </div>
+
+              <p className="mt-4 text-sm">{e.description}</p>
+              <p className="mt-1 text-xs text-muted-foreground">
+                {e.date} · {e.time} · {e.venue}
+              </p>
+
+              <div className="mt-4 flex flex-wrap items-center gap-2">
+                <span className="flex items-center gap-3 rounded-full bg-secondary px-4 py-2 text-sm font-medium">
+                  <span className="flex items-center gap-1"><Heart className="size-4 fill-destructive text-destructive" /> {(e.attendees / 1000).toFixed(1)}k</span>
+                  <span className="flex items-center gap-1"><MessageCircle className="size-4" /> {e.ticketsLeft}</span>
+                </span>
+                <Link to="/events" className="flex-1 rounded-full bg-secondary px-4 py-2 text-sm text-muted-foreground">
+                  Get tickets · {e.price}
+                </Link>
+                <button aria-label="Share" className="grid size-9 place-items-center rounded-full bg-secondary">
+                  <Share2 className="size-4" />
+                </button>
+              </div>
+            </article>
+          );
+        })}
+      </div>
 
       <Section>
         <SectionHeader
@@ -176,7 +222,7 @@ function Home() {
       <Section>
         <SectionHeader eyebrow="Weekend plans" title="Nightlife, Food & Festivals" />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {events.slice(3, 6).map((e) => (
+          {events.slice(4, 7).map((e) => (
             <EventCard key={e.id} event={e} />
           ))}
         </div>
