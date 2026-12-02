@@ -1,19 +1,24 @@
-import concertAsset from "@/assets/real-concert.jpg.asset.json";
-import footballAsset from "@/assets/real-football.jpg.asset.json";
-import festivalAsset from "@/assets/real-festival.jpg.asset.json";
-import nightlifeAsset from "@/assets/real-nightlife.jpg.asset.json";
+import artGalleryPhoto from "@/assets/categories/art-gallery.jpg";
+import communityArtPhoto from "@/assets/categories/community-art.jpg";
+import footballActionPhoto from "@/assets/categories/football-action.jpg";
+import footballTeamPhoto from "@/assets/categories/football-team.jpg";
+import harareStreetFoodPhoto from "@/assets/harare-street-food.avif";
+import heroHikersPhoto from "@/assets/hero-hikers.jpeg";
+import highlandersPhoto from "@/assets/categories/highlanders.jpg";
+import nightlifePhoto from "@/assets/categories/nightlife-crowd.jpg";
+import victoriaFallsPhoto from "@/assets/categories/victoria-falls.jpg";
 import foodAsset from "@/assets/real-food.jpg.asset.json";
 import kuntaAsset from "@/assets/winky-d-spirit-of-kunta.mp3.asset.json";
 import mukudzeyiAsset from "@/assets/jah-prayzah-ndini-mukudzeyi.mp3.asset.json";
 
-// Real-camera, illustrative category photography; see photo-sources.md.
-const concert = concertAsset.url;
-const football = footballAsset.url;
-const festival = festivalAsset.url;
-const nightlife = nightlifeAsset.url;
+// User-provided category photography; see photo-sources.md.
+const concert = nightlifePhoto;
+const football = highlandersPhoto;
+const festival = victoriaFallsPhoto;
+const nightlife = nightlifePhoto;
 const food = foodAsset.url;
 
-export const images = { concert, football, festival, nightlife, food };
+export const images = { concert, football, festival, nightlife, food, hero: heroHikersPhoto };
 
 export type ZimEvent = {
   id: string;
@@ -29,6 +34,7 @@ export type ZimEvent = {
   ticketsLeft: number;
   attendees: number;
   image: string;
+  isLocalDraft?: boolean;
 };
 
 export const cities = [
@@ -64,6 +70,16 @@ export const categories = [
   "Community Events",
 ];
 
+export const categoryImages: Record<string, string> = {
+  Concerts: concert,
+  Festivals: festival,
+  Sports: footballActionPhoto,
+  Nightlife: nightlife,
+  "Art Exhibitions": artGalleryPhoto,
+  "University Events": communityArtPhoto,
+  "Community Events": communityArtPhoto,
+};
+
 export const events: ZimEvent[] = [
   {
     id: "jah-prayzah-live",
@@ -84,8 +100,7 @@ export const events: ZimEvent[] = [
   {
     id: "castle-lager-premier",
     name: "Castle Lager Premier Soccer League",
-    description:
-      "Matchday fever at the National Sports Stadium as the title race heats up.",
+    description: "Matchday fever at the National Sports Stadium as the title race heats up.",
     date: "Tue, 5 Aug",
     time: "15:00",
     venue: "National Sports Stadium",
@@ -116,8 +131,7 @@ export const events: ZimEvent[] = [
   {
     id: "amapiano-nights",
     name: "Amapiano Nights",
-    description:
-      "The city's loudest log drum session with resident DJs and surprise guests.",
+    description: "The city's loudest log drum session with resident DJs and surprise guests.",
     date: "Sat, 8 Aug",
     time: "21:00",
     venue: "Club 263",
@@ -132,8 +146,7 @@ export const events: ZimEvent[] = [
   {
     id: "bulawayo-arts-festival",
     name: "Bulawayo Arts Festival",
-    description:
-      "Theatre, poetry, visual art and live sets celebrating the city of kings.",
+    description: "Theatre, poetry, visual art and live sets celebrating the city of kings.",
     date: "Sun, 9 Aug",
     time: "11:00",
     venue: "The Large City Hall",
@@ -143,13 +156,12 @@ export const events: ZimEvent[] = [
     category: "Festivals",
     ticketsLeft: 410,
     attendees: 760,
-    image: festival,
+    image: artGalleryPhoto,
   },
   {
     id: "harare-food-market",
     name: "Harare Street Food Market",
-    description:
-      "Pop-up kitchens, braai masters and craft drinks under the string lights.",
+    description: "Pop-up kitchens, braai masters and craft drinks under the string lights.",
     date: "Sat, 15 Aug",
     time: "12:00",
     venue: "Sam Levy's Village",
@@ -159,7 +171,7 @@ export const events: ZimEvent[] = [
     category: "Food Festivals",
     ticketsLeft: 620,
     attendees: 540,
-    image: food,
+    image: harareStreetFoodPhoto,
   },
   {
     id: "mutare-comedy-night",
@@ -196,7 +208,13 @@ export const events: ZimEvent[] = [
 export type Song = { rank: number; title: string; artist: string; length: string; audio?: string };
 
 export const songs: Song[] = [
-  { rank: 1, title: "Ndini Mukudzeyi", artist: "Jah Prayzah", length: "4:15", audio: mukudzeyiAsset.url },
+  {
+    rank: 1,
+    title: "Ndini Mukudzeyi",
+    artist: "Jah Prayzah",
+    length: "4:15",
+    audio: mukudzeyiAsset.url,
+  },
   { rank: 2, title: "Spirit Of Kunta", artist: "Winky D", length: "4:02", audio: kuntaAsset.url },
   { rank: 3, title: "Pasi Pano", artist: "Holy Ten", length: "3:50" },
   { rank: 4, title: "Good Life", artist: "Sha Sha", length: "3:28" },
@@ -204,13 +222,15 @@ export const songs: Song[] = [
   { rank: 6, title: "Chidzoka", artist: "Nutty O", length: "3:44" },
 ];
 
+export type Artist = { name: string; genre: string; spotifyId: string };
+
 export const artists = [
-  { name: "Jah Prayzah", genre: "Afro-fusion", listeners: "2.4M" },
-  { name: "Winky D", genre: "Dancehall", listeners: "1.9M" },
-  { name: "Holy Ten", genre: "Hip-Hop", listeners: "1.2M" },
-  { name: "Sha Sha", genre: "Amapiano", listeners: "3.1M" },
-  { name: "Nutty O", genre: "Dancehall", listeners: "890K" },
-  { name: "Freeman HKD", genre: "Dancehall", listeners: "760K" },
+  { name: "Jah Prayzah", genre: "Afro-fusion", spotifyId: "13JLy7UFJgqRypeQGbucP3" },
+  { name: "Winky D", genre: "Dancehall", spotifyId: "2zFOy7V1b9u32uHLQ9fGni" },
+  { name: "Holy Ten", genre: "Hip-Hop", spotifyId: "16b7bAZHyztoAwENn1CRiE" },
+  { name: "Sha Sha", genre: "Amapiano", spotifyId: "1ZGasEoTvtlDWMYNztokOa" },
+  { name: "Nutty O", genre: "Dancehall", spotifyId: "5jlSoSAE0CJ8YdsA1SrUaB" },
+  { name: "Freeman HKD", genre: "Dancehall", spotifyId: "3hcqjkLuOnKLkjUPvLZEdv" },
 ];
 
 export const trending = [
@@ -226,7 +246,7 @@ export const trending = [
     blurb: "Warriors squad announcement and weekend results",
     metric: "94K views",
     tag: "Sports",
-    image: football,
+    image: footballTeamPhoto,
   },
   {
     title: "Weekend Hotspots",

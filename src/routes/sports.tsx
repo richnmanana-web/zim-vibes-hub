@@ -24,15 +24,7 @@ export const Route = createFileRoute("/sports")({
   component: SportsPage,
 });
 
-const disciplines = [
-  "Football",
-  "Rugby",
-  "Cricket",
-  "Basketball",
-  "Tennis",
-  "Athletics",
-  "Boxing",
-];
+const disciplines = ["Football", "Rugby", "Cricket", "Basketball", "Tennis", "Athletics", "Boxing"];
 
 function SportsPage() {
   return (
@@ -59,9 +51,9 @@ function SportsPage() {
           {fixtures.map((f) => (
             <li
               key={f.home + f.away}
-              className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-5 sm:px-5"
+              className="flex flex-wrap items-center justify-between gap-3 px-5 py-5"
             >
-              <div className="min-w-0">
+              <div>
                 <p className="font-medium">
                   {f.home} <span className="text-muted-foreground">vs</span> {f.away}
                 </p>
@@ -69,7 +61,7 @@ function SportsPage() {
                   {f.venue} · {f.competition}
                 </p>
               </div>
-              <p className="max-w-24 text-right text-sm text-primary sm:max-w-none">
+              <p className="text-sm text-lime-ink">
                 {f.date} · {f.time}
               </p>
             </li>

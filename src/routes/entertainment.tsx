@@ -67,7 +67,7 @@ function EntertainmentPage() {
                 className="h-48 w-full object-cover"
               />
               <div className="p-5">
-                <p className="text-xs text-primary">{t.tag}</p>
+                <p className="text-xs text-lime-ink">{t.tag}</p>
                 <h3 className="mt-1 font-semibold">{t.title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{t.blurb}</p>
               </div>

@@ -29,7 +29,7 @@ function AuthPage() {
 
   return (
     <Section className="max-w-md py-20">
-      <div className="glass rounded-3xl p-5 sm:p-8">
+      <div className="glass rounded-3xl p-8">
         <div className="grid grid-cols-2 gap-1 rounded-full bg-secondary p-1">
           {(["signup", "login"] as const).map((m) => (
             <button
@@ -75,7 +75,7 @@ function AuthPage() {
 
         <p className="mt-5 text-center text-xs text-muted-foreground">
           Accounts aren't connected yet — enable Lovable Cloud to switch this on.{" "}
-          <Link to="/" className="text-primary">
+          <Link to="/" className="text-lime-ink">
             Back home
           </Link>
         </p>

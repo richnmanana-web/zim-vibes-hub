@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play } from "lucide-react";
+import { ExternalLink, Pause, Play } from "lucide-react";
 import type { Song } from "@/data/events";
 
 export function SongList({ songs }: { songs: Song[] }) {
@@ -19,7 +19,9 @@ export function SongList({ songs }: { songs: Song[] }) {
     const a = new Audio(s.audio);
     a.onended = () => setPlaying(null);
     audioRef.current = a;
-    a.play().then(() => setPlaying(s.rank)).catch(() => setPlaying(null));
+    a.play()
+      .then(() => setPlaying(s.rank))
+      .catch(() => setPlaying(null));
   }
 
   return (
@@ -27,7 +29,10 @@ export function SongList({ songs }: { songs: Song[] }) {
       {songs.map((s) => {
         const isOn = playing === s.rank;
         return (
-          <li key={s.rank} className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-5">
+          <li
+            key={s.rank}
+            className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 px-4 py-3.5 sm:gap-4 sm:px-5"
+          >
             <span className="w-5 text-sm text-muted-foreground">{s.rank}</span>
             <div className="min-w-0">
               <p className="truncate text-sm font-medium">{s.title}</p>
@@ -35,16 +40,31 @@ export function SongList({ songs }: { songs: Song[] }) {
             </div>
             <div className="flex shrink-0 items-center gap-3">
               <span className="text-xs text-muted-foreground">{s.length}</span>
-              <button
-                type="button"
-                disabled={!s.audio}
-                onClick={() => toggle(s)}
-                aria-label={`${isOn ? "Pause" : "Play"} ${s.title}`}
-                title={s.audio ? undefined : "Preview coming soon"}
-                className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground disabled:opacity-30"
-              >
-                {isOn ? <Pause className="size-4 fill-current" /> : <Play className="size-4 fill-current" />}
-              </button>
+              {s.audio ? (
+                <button
+                  type="button"
+                  onClick={() => toggle(s)}
+                  aria-label={`${isOn ? "Pause" : "Play"} ${s.title}`}
+                  className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground"
+                >
+                  {isOn ? (
+                    <Pause className="size-4 fill-current" />
+                  ) : (
+                    <Play className="size-4 fill-current" />
+                  )}
+                </button>
+              ) : (
+                <a
+                  href={`https://music.youtube.com/search?q=${encodeURIComponent(`${s.artist} ${s.title}`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`Find ${s.title} by ${s.artist} on YouTube Music`}
+                  title="Find this song on YouTube Music"
+                  className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground"
+                >
+                  <ExternalLink className="size-4" />
+                </a>
+              )}
             </div>
           </li>
         );

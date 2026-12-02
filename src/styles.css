@@ -38,6 +38,7 @@
   --color-ring: var(--ring);
   --color-ring-offset-background: var(--background);
   --color-gold: var(--gold);
+  --color-lime-ink: var(--lime-ink);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
   --color-surface: var(--surface);
@@ -61,8 +62,8 @@
 
 :root,
 .dark {
-  --radius: 1.25rem;
-  --background: oklch(0.975 0.006 80);
+  --radius: 1.5rem;
+  --background: oklch(0.985 0.012 115);
   --foreground: oklch(0.2 0.008 60);
   --surface: oklch(1 0 0);
   --surface-2: oklch(0.955 0.006 250);
@@ -70,13 +71,14 @@
   --card-foreground: oklch(0.18 0.01 260);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.18 0.01 260);
-  --primary: oklch(0.2 0.008 60);
-  --primary-foreground: oklch(1 0 0);
+  --primary: oklch(0.92 0.19 122);
+  --lime-ink: oklch(0.42 0.12 125);
+  --primary-foreground: oklch(0.18 0.01 120);
   --secondary: oklch(0.945 0.006 80);
   --secondary-foreground: oklch(0.18 0.01 260);
   --muted: oklch(0.945 0.006 80);
   --muted-foreground: oklch(0.52 0.012 70);
-  --accent: oklch(0.93 0.02 70);
+  --accent: oklch(0.95 0.06 118);
   --accent-foreground: oklch(0.18 0.01 260);
   --destructive: oklch(0.62 0.22 25);
   --destructive-foreground: oklch(1 0 0);
@@ -85,7 +87,7 @@
   --ink-foreground: oklch(1 0 0);
   --border: oklch(0.9 0.008 80);
   --input: oklch(0.9 0.008 80);
-  --ring: oklch(0.2 0.008 60);
+  --ring: oklch(0.6 0.15 125);
   --chart-1: oklch(0.6 0.2 255);
   --chart-2: oklch(0.72 0.19 50);
   --chart-3: oklch(0.65 0.18 300);
@@ -101,7 +103,7 @@
   --sidebar-ring: oklch(0.2 0.008 60);
 
   --gradient-emerald: linear-gradient(135deg, oklch(0.3 0.01 60), oklch(0.2 0.008 60));
-  --gradient-sky: linear-gradient(180deg, oklch(0.94 0.012 80), oklch(0.975 0.006 80));
+  --gradient-sky: linear-gradient(180deg, oklch(0.95 0.1 118), oklch(0.985 0.012 115) 85%);
   --gradient-veil: linear-gradient(180deg, oklch(0 0 0 / 0), oklch(0 0 0 / 0.15) 50%, oklch(0 0 0 / 0.55));
   --shadow-glow: 0 6px 16px -8px oklch(0 0 0 / 0.35);
   --shadow-card: 0 1px 2px oklch(0 0 0 / 0.06), 0 8px 24px -16px oklch(0 0 0 / 0.18);
@@ -124,37 +126,7 @@
   h3,
   h4 {
     font-family: var(--font-display);
-    letter-spacing: 0;
-  }
-
-  main {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  input,
-  textarea,
-  select {
-    min-width: 0;
-    max-width: 100%;
-  }
-}
-
-@media (max-width: 639px) {
-  input,
-  textarea,
-  select {
-    font-size: 1rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+    letter-spacing: -0.02em;
   }
 }
 

@@ -60,7 +60,7 @@ function NightlifePage() {
             <div key={s.name} className="glass rounded-3xl p-6">
               <p className="font-semibold">{s.name}</p>
               <p className="text-sm text-muted-foreground">{s.city}</p>
-              <p className="mt-3 text-xs text-primary">{s.vibe}</p>
+              <p className="mt-3 text-xs text-lime-ink">{s.vibe}</p>
             </div>
           ))}
         </div>

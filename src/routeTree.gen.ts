@@ -21,6 +21,9 @@ import { Route as NightlifeRouteImport } from './routes/nightlife'
 import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
 import { Route as SportsRouteImport } from './routes/sports'
 import { Route as TrendingRouteImport } from './routes/trending'
+import { Route as ApiSearchRouteImport } from './routes/api.search'
+import { Route as ApiPaynowCheckoutRouteImport } from './routes/api.paynow.checkout'
+import { Route as ApiPaynowStatusRouteImport } from './routes/api.paynow.status'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -82,6 +85,21 @@ const TrendingRoute = TrendingRouteImport.update({
   path: '/trending',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiSearchRoute = ApiSearchRouteImport.update({
+  id: '/api/search',
+  path: '/api/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPaynowCheckoutRoute = ApiPaynowCheckoutRouteImport.update({
+  id: '/api/paynow/checkout',
+  path: '/api/paynow/checkout',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPaynowStatusRoute = ApiPaynowStatusRouteImport.update({
+  id: '/api/paynow/status',
+  path: '/api/paynow/status',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -96,6 +114,9 @@ export interface FileRoutesByFullPath {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sports': typeof SportsRoute
   '/trending': typeof TrendingRoute
+  '/api/search': typeof ApiSearchRoute
+  '/api/paynow/checkout': typeof ApiPaynowCheckoutRoute
+  '/api/paynow/status': typeof ApiPaynowStatusRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -110,6 +131,9 @@ export interface FileRoutesByTo {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sports': typeof SportsRoute
   '/trending': typeof TrendingRoute
+  '/api/search': typeof ApiSearchRoute
+  '/api/paynow/checkout': typeof ApiPaynowCheckoutRoute
+  '/api/paynow/status': typeof ApiPaynowStatusRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -125,6 +149,9 @@ export interface FileRoutesById {
   '/sitemap.xml': typeof SitemapDotxmlRoute
   '/sports': typeof SportsRoute
   '/trending': typeof TrendingRoute
+  '/api/search': typeof ApiSearchRoute
+  '/api/paynow/checkout': typeof ApiPaynowCheckoutRoute
+  '/api/paynow/status': typeof ApiPaynowStatusRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -141,6 +168,9 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/sports'
     | '/trending'
+    | '/api/search'
+    | '/api/paynow/checkout'
+    | '/api/paynow/status'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -155,6 +185,9 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/sports'
     | '/trending'
+    | '/api/search'
+    | '/api/paynow/checkout'
+    | '/api/paynow/status'
   id:
     | '__root__'
     | '/'
@@ -169,6 +202,9 @@ export interface FileRouteTypes {
     | '/sitemap.xml'
     | '/sports'
     | '/trending'
+    | '/api/search'
+    | '/api/paynow/checkout'
+    | '/api/paynow/status'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -184,6 +220,9 @@ export interface RootRouteChildren {
   SitemapDotxmlRoute: typeof SitemapDotxmlRoute
   SportsRoute: typeof SportsRoute
   TrendingRoute: typeof TrendingRoute
+  ApiSearchRoute: typeof ApiSearchRoute
+  ApiPaynowCheckoutRoute: typeof ApiPaynowCheckoutRoute
+  ApiPaynowStatusRoute: typeof ApiPaynowStatusRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -272,6 +311,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TrendingRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/search': {
+      id: '/api/search'
+      path: '/api/search'
+      fullPath: '/api/search'
+      preLoaderRoute: typeof ApiSearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/paynow/checkout': {
+      id: '/api/paynow/checkout'
+      path: '/api/paynow/checkout'
+      fullPath: '/api/paynow/checkout'
+      preLoaderRoute: typeof ApiPaynowCheckoutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/paynow/status': {
+      id: '/api/paynow/status'
+      path: '/api/paynow/status'
+      fullPath: '/api/paynow/status'
+      preLoaderRoute: typeof ApiPaynowStatusRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -288,6 +348,9 @@ const rootRouteChildren: RootRouteChildren = {
   SitemapDotxmlRoute: SitemapDotxmlRoute,
   SportsRoute: SportsRoute,
   TrendingRoute: TrendingRoute,
+  ApiSearchRoute: ApiSearchRoute,
+  ApiPaynowCheckoutRoute: ApiPaynowCheckoutRoute,
+  ApiPaynowStatusRoute: ApiPaynowStatusRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

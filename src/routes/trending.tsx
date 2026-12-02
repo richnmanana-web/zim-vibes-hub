@@ -79,7 +79,7 @@ function TrendingPage() {
               <div className="p-5">
                 <h3 className="font-semibold">{t.title}</h3>
                 <p className="mt-2 text-sm text-muted-foreground">{t.blurb}</p>
-                <p className="mt-3 text-xs text-primary">{t.metric}</p>
+                <p className="mt-3 text-xs text-lime-ink">{t.metric}</p>
               </div>
             </article>
           ))}

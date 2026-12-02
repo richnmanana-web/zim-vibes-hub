@@ -1,6 +1,6 @@
 import { SongList } from "@/components/SongList";
 import { createFileRoute } from "@tanstack/react-router";
-import { Play } from "lucide-react";
+import { ArtistCard } from "@/components/ArtistCard";
 import { PageHero, Section, SectionHeader } from "@/components/Section";
 import { artists, songs } from "@/data/events";
 
@@ -25,15 +25,7 @@ export const Route = createFileRoute("/music")({
   component: MusicPage,
 });
 
-const genres = [
-  "Afrobeat",
-  "Amapiano",
-  "Hip-Hop",
-  "Dancehall",
-  "Gospel",
-  "Sungura",
-  "Jazz",
-];
+const genres = ["Afrobeat", "Amapiano", "Hip-Hop", "Dancehall", "Gospel", "Sungura", "Jazz"];
 
 function MusicPage() {
   return (
@@ -55,30 +47,18 @@ function MusicPage() {
       </Section>
 
       <Section className="pt-0">
-        <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
-          <div>
-            <SectionHeader eyebrow="Top charts" title="Trending Songs" />
-            <SongList songs={songs} />
-          </div>
+        <div className="mx-auto max-w-3xl">
+          <SectionHeader eyebrow="Top charts" title="Trending Songs" />
+          <SongList songs={songs} />
+        </div>
+      </Section>
 
-          <div>
-            <SectionHeader eyebrow="Followed most" title="Top Artists" />
-            <div className="grid grid-cols-2 gap-4">
-              {artists.map((a) => (
-                <div key={a.name} className="glass rounded-3xl p-5">
-                  <div
-                    className="grid size-14 place-items-center rounded-full text-lg font-bold text-primary-foreground"
-                    style={{ background: "var(--gradient-emerald)" }}
-                  >
-                    {a.name.charAt(0)}
-                  </div>
-                  <p className="mt-3 text-sm font-semibold">{a.name}</p>
-                  <p className="text-xs text-muted-foreground">{a.genre}</p>
-                  <p className="mt-2 text-xs text-primary">{a.listeners} monthly listeners</p>
-                </div>
-              ))}
-            </div>
-          </div>
+      <Section>
+        <SectionHeader eyebrow="Followed most" title="Top Artists" />
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {artists.map((artist) => (
+            <ArtistCard key={artist.name} artist={artist} />
+          ))}
         </div>
       </Section>
     </>

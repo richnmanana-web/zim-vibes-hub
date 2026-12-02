@@ -131,9 +131,9 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <div className="flex min-h-screen flex-col">
+      <div className="flex min-h-screen flex-col pb-28 xl:pb-0">
         <Navbar />
-        <main className="flex-1 pb-28">
+        <main className="flex-1">
           {/* Required: nested routes render here. */}
           <Outlet />
         </main>
@@ -143,4 +143,3 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
-

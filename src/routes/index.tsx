@@ -1,10 +1,21 @@
 import { SongList } from "@/components/SongList";
+import { ArtistCard } from "@/components/ArtistCard";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { BadgeCheck, Bell, Heart, MessageCircle, MoreHorizontal, Play, Plus, Search, Share2 } from "lucide-react";
+import {
+  BadgeCheck,
+  Bell,
+  Heart,
+  MessageCircle,
+  MoreHorizontal,
+  Play,
+  Plus,
+  Search,
+  Share2,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { EventCard } from "@/components/EventCard";
 import { Section, SectionHeader } from "@/components/Section";
-import { artists, cities, events, fixtures, songs, trending } from "@/data/events";
+import { artists, cities, events, fixtures, images, songs, trending } from "@/data/events";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -30,28 +41,51 @@ export const Route = createFileRoute("/")({
 function Home() {
   return (
     <>
-      <section className="bg-sky relative overflow-hidden">
-        <div className="rise-in mx-auto max-w-3xl px-4 pt-8 pb-6 sm:px-6">
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:flex sm:justify-between">
-            <div className="flex min-w-0 items-center gap-3">
-              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-card text-lg font-bold shadow-card">Z</span>
-              <h1 className="truncate text-xl font-semibold">Home</h1>
+      <section
+        className="relative overflow-hidden bg-sky"
+        style={{
+          backgroundImage: `url(${images.hero})`,
+          backgroundPosition: "center 40%",
+          backgroundSize: "cover",
+        }}
+      >
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/60 to-black/75"
+        />
+        <div className="rise-in relative z-10 mx-auto max-w-3xl px-4 pt-8 pb-6 sm:px-6">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3">
+              <span className="grid size-11 place-items-center rounded-full bg-card text-lg font-bold shadow-card">
+                Z
+              </span>
+              <h1 className="text-xl font-semibold text-white">Home</h1>
             </div>
             <div className="flex gap-2">
-              <Link to="/trending" className="flex h-11 items-center gap-1.5 rounded-full bg-card px-4 text-sm font-semibold shadow-card">
+              <Link
+                to="/trending"
+                className="flex h-11 items-center gap-1.5 rounded-full bg-card px-4 text-sm font-semibold shadow-card"
+              >
                 <Bell className="size-4" /> 3
               </Link>
-              <Link to="/events" aria-label="Search" className="grid size-11 place-items-center rounded-full bg-card shadow-card">
+              <Link
+                to="/events"
+                aria-label="Search"
+                className="grid size-11 place-items-center rounded-full bg-card shadow-card"
+              >
                 <Search className="size-4" />
               </Link>
             </div>
           </div>
-          <p className="mt-6 max-w-xl text-3xl leading-tight font-bold sm:text-4xl">
+          <p className="mt-6 max-w-xl text-3xl leading-tight font-bold text-white sm:text-4xl">
             Discover What's Happening Across Zimbabwe
           </p>
 
           <div className="no-scrollbar -mx-4 mt-6 flex gap-3 overflow-x-auto px-4 pb-2">
-            <Link to="/auth" className="flex w-24 shrink-0 flex-col items-center justify-center gap-2 rounded-3xl bg-card p-3 text-xs text-muted-foreground shadow-card">
+            <Link
+              to="/auth"
+              className="flex w-24 shrink-0 flex-col items-center justify-center gap-2 rounded-3xl bg-card p-3 text-xs text-muted-foreground shadow-card"
+            >
               <span className="relative grid size-14 place-items-center rounded-full bg-secondary text-lg font-bold text-foreground">
                 Z
                 <span className="absolute -bottom-1 grid size-5 place-items-center rounded-full bg-primary text-primary-foreground">
@@ -61,7 +95,11 @@ function Home() {
               Your story
             </Link>
             {trending.map((t, i) => (
-              <Link key={t.title} to="/trending" className="relative h-36 w-24 shrink-0 overflow-hidden rounded-3xl shadow-card">
+              <Link
+                key={t.title}
+                to="/trending"
+                className="relative h-36 w-24 shrink-0 overflow-hidden rounded-3xl shadow-card"
+              >
                 <img src={t.image} alt={t.title} className="size-full object-cover" />
                 <span className="absolute top-2 left-2 grid size-8 place-items-center rounded-full border-2 border-card bg-primary text-xs font-bold text-primary-foreground">
                   {artists[i % artists.length]?.name.charAt(0)}
@@ -77,33 +115,47 @@ function Home() {
           const others = events.filter((x) => x.id !== e.id).slice(i, i + 2);
           return (
             <article key={e.id} className="rounded-[2rem] bg-card p-4 shadow-card sm:p-5">
-              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-                <div className="flex min-w-0 items-center gap-3">
-                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent font-bold text-primary">
+              <div className="flex items-center gap-3">
+                <span className="grid size-11 place-items-center rounded-full bg-accent font-bold text-lime-ink">
                   {e.organizer.charAt(0)}
                 </span>
-                <div className="min-w-0 flex-1">
+                <div className="flex-1">
                   <p className="flex items-center gap-1 text-sm font-semibold">
-                    <span className="min-w-0">{e.organizer}</span> <BadgeCheck className="size-4 shrink-0 fill-primary text-primary-foreground" />
+                    {e.organizer}{" "}
+                    <BadgeCheck className="size-4 fill-lime-ink text-primary-foreground" />
                   </p>
                   <p className="text-xs text-muted-foreground">
-                    Posted <span className="font-medium text-primary">{e.name}</span> · {e.city}
+                    Posted <span className="font-medium text-lime-ink">{e.name}</span> · {e.city}
                   </p>
                 </div>
-                </div>
-                <Button variant="secondary" size="icon" aria-label="More" className="size-11 shrink-0 rounded-full">
+                <button
+                  aria-label="More"
+                  className="grid size-9 place-items-center rounded-full bg-secondary"
+                >
                   <MoreHorizontal className="size-4" />
-                </Button>
+                </button>
               </div>
 
-              <div className="relative mx-auto mt-5 aspect-[7/5] w-full max-w-md sm:aspect-auto sm:h-80">
+              <div className="relative mx-auto mt-5 h-64 max-w-md sm:h-72">
                 {others[0] && (
-                  <img src={others[0].image} alt="" className="absolute top-4 left-[3%] h-[82%] w-[46%] -rotate-6 rounded-3xl border-4 border-card object-cover shadow-card sm:h-64 sm:w-52" />
+                  <img
+                    src={others[0].image}
+                    alt=""
+                    className="absolute top-4 left-0 h-56 w-[42%] max-w-52 -rotate-6 rounded-3xl border-4 border-card object-cover shadow-card sm:h-64"
+                  />
                 )}
                 {others[1] && (
-                  <img src={others[1].image} alt="" className="absolute top-4 right-[3%] h-[82%] w-[46%] rotate-6 rounded-3xl border-4 border-card object-cover shadow-card sm:h-64 sm:w-52" />
+                  <img
+                    src={others[1].image}
+                    alt=""
+                    className="absolute top-4 right-0 h-56 w-[42%] max-w-52 rotate-6 rounded-3xl border-4 border-card object-cover shadow-card sm:h-64"
+                  />
                 )}
-                <img src={e.image} alt={e.name} className="absolute top-0 left-1/2 h-[90%] w-1/2 -translate-x-1/2 rounded-3xl border-4 border-card object-cover shadow-card sm:h-72 sm:w-56" />
+                <img
+                  src={e.image}
+                  alt={e.name}
+                  className="absolute top-0 left-1/2 h-64 w-[48%] max-w-56 -translate-x-1/2 rounded-3xl border-4 border-card object-cover shadow-card sm:h-72"
+                />
               </div>
 
               <p className="mt-4 text-sm">{e.description}</p>
@@ -111,17 +163,28 @@ function Home() {
                 {e.date} · {e.time} · {e.venue}
               </p>
 
-              <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:flex">
+              <div className="mt-4 flex flex-wrap items-center gap-2">
                 <span className="flex items-center gap-3 rounded-full bg-secondary px-4 py-2 text-sm font-medium">
-                  <span className="flex items-center gap-1"><Heart className="size-4 fill-destructive text-destructive" /> {(e.attendees / 1000).toFixed(1)}k</span>
-                  <span className="flex items-center gap-1"><MessageCircle className="size-4" /> {e.ticketsLeft}</span>
+                  <span className="flex items-center gap-1">
+                    <Heart className="size-4 fill-destructive text-destructive" />{" "}
+                    {(e.attendees / 1000).toFixed(1)}k
+                  </span>
+                  <span className="flex items-center gap-1">
+                    <MessageCircle className="size-4" /> {e.ticketsLeft}
+                  </span>
                 </span>
-                <Link to="/events" className="col-span-2 row-start-2 min-w-0 flex-1 rounded-full bg-secondary px-4 py-3 text-sm text-muted-foreground sm:py-2">
+                <Link
+                  to="/events"
+                  className="min-w-0 flex-1 truncate rounded-full bg-secondary px-4 py-2 text-sm text-muted-foreground"
+                >
                   Get tickets · {e.price}
                 </Link>
-                <Button variant="secondary" size="icon" aria-label="Share" className="col-start-2 row-start-1 size-11 shrink-0 rounded-full">
+                <button
+                  aria-label="Share"
+                  className="grid size-9 place-items-center rounded-full bg-secondary"
+                >
                   <Share2 className="size-4" />
-                </Button>
+                </button>
               </div>
             </article>
           );
@@ -168,7 +231,7 @@ function Home() {
               <div className="absolute right-4 bottom-4 left-4">
                 <h3 className="text-lg font-semibold">{t.title}</h3>
                 <p className="mt-1 text-xs text-muted-foreground">{t.blurb}</p>
-                <p className="mt-2 text-xs font-medium text-primary">{t.metric}</p>
+                <p className="mt-2 text-xs font-medium text-lime-ink">{t.metric}</p>
               </div>
             </article>
           ))}
@@ -187,11 +250,11 @@ function Home() {
             <ul className="glass divide-y divide-border overflow-hidden rounded-3xl">
               {fixtures.map((f) => (
                 <li key={f.home + f.away} className="px-5 py-4">
-                  <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
-                    <p className="min-w-0 text-sm font-medium">
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="text-sm font-medium">
                       {f.home} <span className="text-muted-foreground">vs</span> {f.away}
                     </p>
-                    <p className="shrink-0 text-right text-xs text-muted-foreground">
+                    <p className="text-xs text-muted-foreground">
                       {f.date} · {f.time}
                     </p>
                   </div>
@@ -216,19 +279,9 @@ function Home() {
 
       <Section>
         <SectionHeader eyebrow="Most streamed" title="Popular Artists" />
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {artists.map((a) => (
-            <div key={a.name} className="glass rounded-3xl p-5 text-center">
-              <div
-                className="mx-auto grid size-16 place-items-center rounded-full text-xl font-bold text-primary-foreground"
-                style={{ background: "var(--gradient-emerald)" }}
-              >
-                {a.name.charAt(0)}
-              </div>
-              <p className="mt-3 text-sm font-semibold">{a.name}</p>
-              <p className="text-xs text-muted-foreground">{a.genre}</p>
-              <p className="mt-1 text-xs text-primary">{a.listeners} listeners</p>
-            </div>
+            <ArtistCard key={a.name} artist={a} />
           ))}
         </div>
       </Section>
@@ -240,7 +293,7 @@ function Home() {
             <Link
               key={c}
               to="/events"
-              className="glass rounded-full px-5 py-2.5 text-sm transition-colors hover:text-primary"
+              className="glass rounded-full px-5 py-2.5 text-sm transition-colors hover:text-lime-ink"
             >
               {c}
             </Link>
