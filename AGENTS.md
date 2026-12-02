@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Keep shared category photography in the event data module and import CDN asset pointers, with provenance in photo-sources.md; this updates imagery consistently without shipping binary downloads.

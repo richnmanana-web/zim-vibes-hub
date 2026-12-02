@@ -17,6 +17,8 @@ export const Route = createFileRoute("/sports")({
         property: "og:description",
         content: "Football fixtures, local leagues and upcoming sporting events in Zimbabwe.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: SportsPage,

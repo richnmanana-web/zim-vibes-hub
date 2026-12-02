@@ -1,8 +1,15 @@
-import concert from "@/assets/event-concert.jpg";
-import football from "@/assets/event-football.jpg";
-import festival from "@/assets/event-festival.jpg";
-import nightlife from "@/assets/event-nightlife.jpg";
-import food from "@/assets/event-food.jpg";
+import concertAsset from "@/assets/real-concert.jpg.asset.json";
+import footballAsset from "@/assets/real-football.jpg.asset.json";
+import festivalAsset from "@/assets/real-festival.jpg.asset.json";
+import nightlifeAsset from "@/assets/real-nightlife.jpg.asset.json";
+import foodAsset from "@/assets/real-food.jpg.asset.json";
+
+// Real-camera, illustrative category photography; see photo-sources.md.
+const concert = concertAsset.url;
+const football = footballAsset.url;
+const festival = festivalAsset.url;
+const nightlife = nightlifeAsset.url;
+const food = foodAsset.url;
 
 export const images = { concert, football, festival, nightlife, food };
 

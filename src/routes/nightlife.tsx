@@ -17,6 +17,8 @@ export const Route = createFileRoute("/nightlife")({
         property: "og:description",
         content: "Where Zimbabwe goes after dark — clubs, DJ events and rooftop parties.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: NightlifePage,

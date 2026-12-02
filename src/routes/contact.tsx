@@ -18,6 +18,8 @@ export const Route = createFileRoute("/contact")({
         property: "og:description",
         content: "List an event, verify as an organizer or partner with us.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: ContactPage,

@@ -16,6 +16,8 @@ export const Route = createFileRoute("/entertainment")({
         property: "og:description",
         content: "Movies, comedy, theatre, awards and celebrity updates in Zimbabwe.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: EntertainmentPage,

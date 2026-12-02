@@ -17,6 +17,8 @@ export const Route = createFileRoute("/auth")({
         property: "og:description",
         content: "Save events, follow artists and never miss a night out.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: AuthPage,

@@ -16,6 +16,8 @@ export const Route = createFileRoute("/trending")({
         property: "og:description",
         content: "What Zimbabwe is watching, streaming and talking about this week.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: TrendingPage,

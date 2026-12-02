@@ -17,6 +17,8 @@ export const Route = createFileRoute("/food-lifestyle")({
         property: "og:description",
         content: "Food festivals, pop-up markets, brunches and wine tastings in Zimbabwe.",
       },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
   component: FoodPage,
