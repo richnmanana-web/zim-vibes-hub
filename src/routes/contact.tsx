@@ -45,10 +45,10 @@ function ContactPage() {
               { icon: MapPin, label: "Harare, Zimbabwe" },
             ].map((c) => (
               <div key={c.label} className="glass flex items-center gap-4 rounded-3xl p-5">
-                <span className="grid size-10 place-items-center rounded-full bg-secondary">
+                <span className="grid size-10 shrink-0 place-items-center rounded-full bg-secondary">
                   <c.icon className="size-4 text-primary" />
                 </span>
-                <p className="text-sm">{c.label}</p>
+                <p className="min-w-0 text-sm">{c.label}</p>
               </div>
             ))}
           </div>

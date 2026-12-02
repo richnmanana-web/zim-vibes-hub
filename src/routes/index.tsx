@@ -32,10 +32,10 @@ function Home() {
     <>
       <section className="bg-sky relative overflow-hidden">
         <div className="rise-in mx-auto max-w-3xl px-4 pt-8 pb-6 sm:px-6">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <span className="grid size-11 place-items-center rounded-full bg-card text-lg font-bold shadow-card">Z</span>
-              <h1 className="text-xl font-semibold">Home</h1>
+          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3 sm:flex sm:justify-between">
+            <div className="flex min-w-0 items-center gap-3">
+              <span className="grid size-11 shrink-0 place-items-center rounded-full bg-card text-lg font-bold shadow-card">Z</span>
+              <h1 className="truncate text-xl font-semibold">Home</h1>
             </div>
             <div className="flex gap-2">
               <Link to="/trending" className="flex h-11 items-center gap-1.5 rounded-full bg-card px-4 text-sm font-semibold shadow-card">
@@ -77,31 +77,33 @@ function Home() {
           const others = events.filter((x) => x.id !== e.id).slice(i, i + 2);
           return (
             <article key={e.id} className="rounded-[2rem] bg-card p-4 shadow-card sm:p-5">
-              <div className="flex items-center gap-3">
-                <span className="grid size-11 place-items-center rounded-full bg-accent font-bold text-primary">
+              <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+                <div className="flex min-w-0 items-center gap-3">
+                <span className="grid size-11 shrink-0 place-items-center rounded-full bg-accent font-bold text-primary">
                   {e.organizer.charAt(0)}
                 </span>
-                <div className="flex-1">
+                <div className="min-w-0 flex-1">
                   <p className="flex items-center gap-1 text-sm font-semibold">
-                    {e.organizer} <BadgeCheck className="size-4 fill-primary text-primary-foreground" />
+                    <span className="min-w-0">{e.organizer}</span> <BadgeCheck className="size-4 shrink-0 fill-primary text-primary-foreground" />
                   </p>
                   <p className="text-xs text-muted-foreground">
                     Posted <span className="font-medium text-primary">{e.name}</span> · {e.city}
                   </p>
                 </div>
-                <button aria-label="More" className="grid size-9 place-items-center rounded-full bg-secondary">
+                </div>
+                <Button variant="secondary" size="icon" aria-label="More" className="size-11 shrink-0 rounded-full">
                   <MoreHorizontal className="size-4" />
-                </button>
+                </Button>
               </div>
 
-              <div className="relative mx-auto mt-5 h-72 max-w-md sm:h-80">
+              <div className="relative mx-auto mt-5 aspect-[7/5] w-full max-w-md sm:aspect-auto sm:h-80">
                 {others[0] && (
-                  <img src={others[0].image} alt="" className="absolute top-4 left-0 h-56 w-44 -rotate-6 rounded-3xl border-4 border-card object-cover shadow-card sm:h-64 sm:w-52" />
+                  <img src={others[0].image} alt="" className="absolute top-4 left-[3%] h-[82%] w-[46%] -rotate-6 rounded-3xl border-4 border-card object-cover shadow-card sm:h-64 sm:w-52" />
                 )}
                 {others[1] && (
-                  <img src={others[1].image} alt="" className="absolute top-4 right-0 h-56 w-44 rotate-6 rounded-3xl border-4 border-card object-cover shadow-card sm:h-64 sm:w-52" />
+                  <img src={others[1].image} alt="" className="absolute top-4 right-[3%] h-[82%] w-[46%] rotate-6 rounded-3xl border-4 border-card object-cover shadow-card sm:h-64 sm:w-52" />
                 )}
-                <img src={e.image} alt={e.name} className="absolute top-0 left-1/2 h-64 w-48 -translate-x-1/2 rounded-3xl border-4 border-card object-cover shadow-card sm:h-72 sm:w-56" />
+                <img src={e.image} alt={e.name} className="absolute top-0 left-1/2 h-[90%] w-1/2 -translate-x-1/2 rounded-3xl border-4 border-card object-cover shadow-card sm:h-72 sm:w-56" />
               </div>
 
               <p className="mt-4 text-sm">{e.description}</p>
@@ -109,17 +111,17 @@ function Home() {
                 {e.date} · {e.time} · {e.venue}
               </p>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2">
+              <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-2 sm:flex">
                 <span className="flex items-center gap-3 rounded-full bg-secondary px-4 py-2 text-sm font-medium">
                   <span className="flex items-center gap-1"><Heart className="size-4 fill-destructive text-destructive" /> {(e.attendees / 1000).toFixed(1)}k</span>
                   <span className="flex items-center gap-1"><MessageCircle className="size-4" /> {e.ticketsLeft}</span>
                 </span>
-                <Link to="/events" className="flex-1 rounded-full bg-secondary px-4 py-2 text-sm text-muted-foreground">
+                <Link to="/events" className="col-span-2 row-start-2 min-w-0 flex-1 rounded-full bg-secondary px-4 py-3 text-sm text-muted-foreground sm:py-2">
                   Get tickets · {e.price}
                 </Link>
-                <button aria-label="Share" className="grid size-9 place-items-center rounded-full bg-secondary">
+                <Button variant="secondary" size="icon" aria-label="Share" className="col-start-2 row-start-1 size-11 shrink-0 rounded-full">
                   <Share2 className="size-4" />
-                </button>
+                </Button>
               </div>
             </article>
           );
@@ -185,11 +187,11 @@ function Home() {
             <ul className="glass divide-y divide-border overflow-hidden rounded-3xl">
               {fixtures.map((f) => (
                 <li key={f.home + f.away} className="px-5 py-4">
-                  <div className="flex items-center justify-between gap-3">
-                    <p className="text-sm font-medium">
+                  <div className="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-3">
+                    <p className="min-w-0 text-sm font-medium">
                       {f.home} <span className="text-muted-foreground">vs</span> {f.away}
                     </p>
-                    <p className="text-xs text-muted-foreground">
+                    <p className="shrink-0 text-right text-xs text-muted-foreground">
                       {f.date} · {f.time}
                     </p>
                   </div>

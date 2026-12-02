@@ -3,8 +3,8 @@ import { cities } from "@/data/events";
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-border bg-surface/40">
-      <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-4">
+    <footer className="mt-12 border-t border-border bg-surface/40 pb-[calc(6rem+env(safe-area-inset-bottom))] sm:mt-24">
+      <div className="mx-auto grid max-w-7xl gap-8 px-4 py-10 sm:grid-cols-2 sm:px-6 sm:py-14 lg:grid-cols-4">
         <div>
           <div className="flex items-center gap-2">
             <span className="grid size-9 place-items-center rounded-xl bg-primary font-bold text-primary-foreground">
