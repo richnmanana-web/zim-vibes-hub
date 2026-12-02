@@ -1,3 +1,4 @@
+import { SongList } from "@/components/SongList";
 import { createFileRoute } from "@tanstack/react-router";
 import { Play } from "lucide-react";
 import { PageHero, Section, SectionHeader } from "@/components/Section";
@@ -57,24 +58,7 @@ function MusicPage() {
         <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr]">
           <div>
             <SectionHeader eyebrow="Top charts" title="Trending Songs" />
-            <ul className="glass divide-y divide-border overflow-hidden rounded-3xl">
-              {songs.map((s) => (
-                <li key={s.rank} className="flex items-center gap-4 px-5 py-4">
-                  <span className="w-5 text-sm text-muted-foreground">{s.rank}</span>
-                  <div className="flex-1">
-                    <p className="text-sm font-medium">{s.title}</p>
-                    <p className="text-xs text-muted-foreground">{s.artist}</p>
-                  </div>
-                  <span className="text-xs text-muted-foreground">{s.length}</span>
-                  <button
-                    aria-label={`Play ${s.title}`}
-                    className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground"
-                  >
-                    <Play className="size-4 fill-current" />
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <SongList songs={songs} />
           </div>
 
           <div>

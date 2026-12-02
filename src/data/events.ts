@@ -3,6 +3,8 @@ import footballAsset from "@/assets/real-football.jpg.asset.json";
 import festivalAsset from "@/assets/real-festival.jpg.asset.json";
 import nightlifeAsset from "@/assets/real-nightlife.jpg.asset.json";
 import foodAsset from "@/assets/real-food.jpg.asset.json";
+import kuntaAsset from "@/assets/winky-d-spirit-of-kunta.mp3.asset.json";
+import mukudzeyiAsset from "@/assets/jah-prayzah-ndini-mukudzeyi.mp3.asset.json";
 
 // Real-camera, illustrative category photography; see photo-sources.md.
 const concert = concertAsset.url;
@@ -191,9 +193,11 @@ export const events: ZimEvent[] = [
   },
 ];
 
-export const songs = [
-  { rank: 1, title: "Ndini Mukudaro", artist: "Jah Prayzah", length: "4:15" },
-  { rank: 2, title: "Mapetera", artist: "Winky D", length: "4:02" },
+export type Song = { rank: number; title: string; artist: string; length: string; audio?: string };
+
+export const songs: Song[] = [
+  { rank: 1, title: "Ndini Mukudzeyi", artist: "Jah Prayzah", length: "4:15", audio: mukudzeyiAsset.url },
+  { rank: 2, title: "Spirit Of Kunta", artist: "Winky D", length: "4:02", audio: kuntaAsset.url },
   { rank: 3, title: "Pasi Pano", artist: "Holy Ten", length: "3:50" },
   { rank: 4, title: "Good Life", artist: "Sha Sha", length: "3:28" },
   { rank: 5, title: "Mdhara Vachauya", artist: "MaE", length: "4:10" },

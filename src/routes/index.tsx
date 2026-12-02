@@ -1,3 +1,4 @@
+import { SongList } from "@/components/SongList";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { BadgeCheck, Bell, Heart, MessageCircle, MoreHorizontal, Play, Plus, Search, Share2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -176,24 +177,7 @@ function Home() {
         <div className="grid gap-8 lg:grid-cols-2">
           <div>
             <SectionHeader eyebrow="On repeat" title="Trending Zimbabwean Songs" />
-            <ul className="glass divide-y divide-border overflow-hidden rounded-3xl">
-              {songs.map((s) => (
-                <li key={s.rank} className="flex items-center gap-4 px-5 py-3.5">
-                  <span className="w-5 text-sm text-muted-foreground">{s.rank}</span>
-                  <div className="flex-1">
-                    <p className="text-sm font-medium">{s.title}</p>
-                    <p className="text-xs text-muted-foreground">{s.artist}</p>
-                  </div>
-                  <span className="text-xs text-muted-foreground">{s.length}</span>
-                  <button
-                    aria-label={`Play ${s.title}`}
-                    className="grid size-9 place-items-center rounded-full bg-primary text-primary-foreground"
-                  >
-                    <Play className="size-4 fill-current" />
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <SongList songs={songs} />
           </div>
 
           <div>
